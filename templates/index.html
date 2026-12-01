@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telecom Churn Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">Customer analytics</p>
+      <h1>Churn prediction</h1>
+      <p>Enter customer details to estimate churn risk. The result is an estimate, not a guarantee.</p>
+    </header>
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <form id="prediction-form" action="/predict" method="post">
+      <section>
+        <h2>Demographics</h2>
+        <div class="grid">
+          {% for field in ["gender", "SeniorCitizen", "Partner", "Dependents"] %}
+          <label>{{ field }}<select name="{{ field }}" required>{% for option in categorical_options[field] %}<option>{{ option }}</option>{% endfor %}</select></label>
+          {% endfor %}
+        </div>
+      </section>
+      <section>
+        <h2>Account information</h2>
+        <div class="grid">
+          <label>Tenure (months)<input name="tenure" type="number" min="0" max="100" required></label>
+          <label>Contract<select name="Contract" required>{% for option in categorical_options.Contract %}<option>{{ option }}</option>{% endfor %}</select></label>
+          <label>Monthly charges<input name="MonthlyCharges" type="number" min="0" step="0.01" required></label>
+          <label>Total charges<input name="TotalCharges" type="number" min="0" step="0.01" required></label>
+        </div>
+      </section>
+      <section>
+        <h2>Services</h2>
+        <div class="grid">
+          {% for field in ["PhoneService","MultipleLines","InternetService","OnlineSecurity","OnlineBackup","DeviceProtection","TechSupport","StreamingTV","StreamingMovies"] %}
+          <label>{{ field }}<select name="{{ field }}" required>{% for option in categorical_options[field] %}<option>{{ option }}</option>{% endfor %}</select></label>
+          {% endfor %}
+        </div>
+      </section>
+      <section>
+        <h2>Billing</h2>
+        <div class="grid">
+          <label>Paperless billing<select name="PaperlessBilling" required>{% for option in categorical_options.PaperlessBilling %}<option>{{ option }}</option>{% endfor %}</select></label>
+          <label>Payment method<select name="PaymentMethod" required>{% for option in categorical_options.PaymentMethod %}<option>{{ option }}</option>{% endfor %}</select></label>
+        </div>
+      </section>
+      <button type="submit">Estimate churn risk</button>
+    </form>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

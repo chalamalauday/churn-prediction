@@ -4,5 +4,4 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 logs/
-artifacts/
 .pytest_cache/

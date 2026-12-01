@@ -1,10 +1,20 @@
 import pandas as pd
-import numpy as np
-import sklearn
-import imblearn
 
-print("Telecom Customer Churn Prediction")
-print("Project environment is ready!")
-print("Pandas version:", pd.__version__)
-print("NumPy version:", np.__version__)
-print("Scikit-learn version:", sklearn.__version__)
+df = pd.read_csv("data/raw/telco_churn.csv")
+
+print("Dataset loaded successfully!")
+
+print("\nDataset shape:")
+print(df.shape)
+
+print("\nFirst five records:")
+print(df.head())
+
+print("\nColumn names:")
+print(df.columns.tolist())
+
+print("\nDataset information:")
+df.info()
+
+print("\nChurn distribution:")
+print(df["Churn"].value_counts())

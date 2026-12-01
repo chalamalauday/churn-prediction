@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container result">
+    <p class="eyebrow">Prediction result</p>
+    <h1>{{ result.churn }}</h1>
+    <p class="probability">{{ "%.1f"|format(result.churn_probability * 100) }}% estimated churn probability</p>
+    <div class="risk risk-{{ result.risk_category|lower }}">{{ result.risk_category }} risk</div>
+    <h2>Retention suggestions</h2>
+    <ul>{% for suggestion in suggestions %}<li>{{ suggestion }}</li>{% endfor %}</ul>
+    <p class="disclaimer">This estimate supports, but does not replace, informed human retention decisions.</p>
+    <a class="back" href="/">Predict another customer</a>
+  </main>
+</body>
+</html>
